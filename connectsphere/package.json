@@ -1,0 +1,26 @@
+{
+  "name": "connectsphere",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise Social Networking Ecosystem",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "cd apps/api && npm run dev",
+    "dev:web": "cd apps/web && npm run dev",
+    "build": "concurrently \"npm run build:api\" \"npm run build:web\"",
+    "build:api": "cd apps/api && npm run build",
+    "build:web": "cd apps/web && npm run build",
+    "db:migrate": "cd apps/api && npx prisma migrate dev",
+    "db:push": "cd apps/api && npx prisma db push",
+    "db:seed": "cd apps/api && npx prisma db seed",
+    "db:studio": "cd apps/api && npx prisma studio",
+    "lint": "concurrently \"cd apps/api && npm run lint\" \"cd apps/web && npm run lint\"",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:build": "docker-compose build",
+    "test": "concurrently \"cd apps/api && npm test\" \"cd apps/web && npm test\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
